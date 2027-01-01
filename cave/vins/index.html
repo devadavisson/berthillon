@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Cave du Petit Berthillon — les vins</title>
+<style>
+  :root { --bg:#F7F4ED; --ink:#2A2024; --ink-soft:#5D5258; --paper:#F2EDE2; --paper-darker:#E8E2D5; --violet:#5E3A6E; --violet-soft:#8C6B9A; --rule:#D4CDBC; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:var(--violet); }
+  a:focus-visible { outline:2px solid var(--violet); outline-offset:4px; }
+  .pb-bar { max-width:860px; margin:0 auto; padding:20px 32px 0; }
+  .pb-bar-in { display:flex; justify-content:space-between; align-items:baseline; gap:6px 24px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+  .pb-home { font-style:italic; font-size:15px; line-height:1.35; color:var(--ink); text-decoration:none; }
+  .pb-home b { font-weight:normal; color:var(--violet); }
+  .pb-home i { font-style:normal; color:var(--violet-soft); margin:0 .35em; }
+  .pb-nav { font-size:11px; letter-spacing:.22em; text-transform:uppercase; line-height:1.35; }
+  .pb-nav a { color:var(--violet); text-decoration:none; padding:6px 0; }
+  .pb-nav a:hover, .pb-home:hover { text-decoration:underline; text-decoration-color:var(--violet-soft); text-underline-offset:3px; }
+  .pb-nav a[aria-current] { color:var(--ink); border-bottom:1px solid var(--violet-soft); }
+  .pb-nav span { color:var(--violet-soft); margin:0 .55em; }
+
+  .container { max-width:860px; margin:0 auto; padding:56px 32px 72px; }
+  header { margin-bottom:28px; }
+  h1 { font-weight:normal; font-style:italic; font-size:50px; line-height:1.05; letter-spacing:-0.01em; color:var(--violet); margin-bottom:14px; }
+  h1 .en { font-size:.5em; color:var(--violet-soft); letter-spacing:0; }
+  .shop-sub { font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+
+  ol.cards { list-style:none; display:flex; flex-direction:column; gap:4px; }
+  .card { position:relative; display:grid; grid-template-columns:34px 40px minmax(0,1fr); gap:18px; align-items:start; color:var(--ink); background:var(--paper); border-left:2px solid var(--violet); padding:20px 28px 20px 22px; transition:background .15s ease; }
+  .cards-fromages .card { grid-template-columns:40px minmax(0,1fr); padding-left:28px; }
+  .card:hover { background:var(--paper-darker); }
+  .card-n { font-style:italic; font-size:22px; line-height:1.2; color:var(--violet-soft); text-align:right; }
+  .card-sq { width:40px; height:40px; border:1px solid var(--rule); margin-top:2px; }
+  .card-body { display:block; }
+  .card a.name { display:block; font-style:italic; font-size:23px; color:var(--violet); line-height:1.2; text-decoration:none; }
+  .card a.name::after { content:""; position:absolute; inset:0; }
+  .card a.name:focus-visible { outline:none; }
+  .card a.name:focus-visible::after { outline:2px solid var(--violet); outline-offset:-2px; }
+  .card .what { display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-soft); margin-top:6px; }
+  .card .lede { display:block; font-size:15px; font-style:italic; color:var(--ink); margin-top:10px; line-height:1.55; }
+  .card .lede em { font-style:normal; }
+  .card .week { display:block; font-size:12px; font-style:italic; color:var(--ink-soft); margin-top:8px; }
+  .card .pair { display:block; font-size:15px; color:var(--ink-soft); margin-top:10px; padding-top:10px; border-top:1px solid var(--rule); }
+  .card .pair i { font-size:17px; }
+  .card .pair a, .card .itswine a { position:relative; z-index:1; text-decoration:none; border-bottom:1px solid var(--violet-soft); }
+  .card .pair a:hover, .card .itswine a:hover { color:var(--ink); border-bottom-color:var(--ink); }
+  .card .itswine { display:block; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; margin-top:10px; padding-top:10px; border-top:1px solid var(--rule); }
+  .card .itswine a { font-style:normal; }
+
+  footer { margin-top:72px; padding-top:16px; border-top:1px solid var(--rule); text-align:center; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; line-height:2; }
+  footer a { color:var(--violet); text-decoration:none; }
+  @media (max-width:640px) {
+    .pb-bar { padding:16px 16px 0; } .pb-home { font-size:14px; }
+    .container { padding:40px 16px 56px; }
+    h1 { font-size:36px; }
+    .card, .cards-fromages .card { grid-template-columns:40px minmax(0,1fr); gap:14px; padding:18px 16px; }
+    .card-n { display:none; }
+    .card a.name { font-size:20px; }
+  }
+  .disclaimer { max-width:46em; margin:28px auto 0; font-family:inherit; font-size:12.5px; font-style:italic; line-height:1.6; letter-spacing:0; text-transform:none; text-align:center; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="pb-bar"><div class="pb-bar-in"><a class="pb-home" href="../../index.html">Le Petit Berthillon<i>·</i><b>La Cave du Petit Berthillon</b></a><nav class="pb-nav" aria-label="the two shops"><a href="../../sorbets/index.html">sorbets</a><span>·</span><a href="../index.html" aria-current="page">cave</a><span>·</span><a href="../../soirees/index.html">soirées</a></nav></div></div>
+
+<div class="container">
+
+<header>
+  <h1>Les vins <span class="en">· the wines</span></h1>
+  <div class="shop-sub">eleven wines · one wine, one cheese, one story</div>
+</header>
+
+<!-- written by build_site_draft.py on every run; edit the cards, not this page -->
+<ol class="cards cards-vins">
+<li class="card"><span class="card-n" aria-hidden="true">00</span><span class="card-sq" style="background:linear-gradient(135deg,#FBF7E3 0%,#F0E9BE 55%,#D4CB88 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../00-peters-cuvee-de-reserve/index.html">Champagne Pierre Péters</a><span class="what">Cuvée de Réserve · blanc de blancs · Grand Cru</span><span class="lede">In 1858 Gaspar Péters, from Luxembourg, married a Mademoiselle Doué, who owned vines at Le Mesnil-sur-Oger.</span><span class="week">Among the first three on the slate</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/comte-36-mois/index.html"><i>Comté 36 mois</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">01</span><span class="card-sq" style="background:linear-gradient(135deg,#5A1230 0%,#7A2244 55%,#A04A66 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../01-raffault-chinon-les-picasses/index.html">Olga Raffault</a><span class="what">Chinon · «&nbsp;Les Picasses&nbsp;» · Cabernet Franc</span><span class="lede">The name on the bottle is a woman’s, and there is a reason.</span><span class="week">On the slate from November 22, 2026</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/sainte-maure-de-touraine/index.html"><i>Sainte-Maure de Touraine</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">02</span><span class="card-sq" style="background:linear-gradient(135deg,#F1EFC9 0%,#E3E8BF 55%,#C9D8B4 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../02-chon-muscadet-clos-de-la-chapelle/index.html">Vignoble Gilbert Chon</a><span class="what">Muscadet Sèvre et Maine sur lie · «&nbsp;Clos de la Chapelle&nbsp;» · 2023</span><span class="lede">The Chon family counts from 1670.</span><span class="week">On the slate from November 29, 2026</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/cure-nantais/index.html"><i>Curé Nantais</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">03</span><span class="card-sq" style="background:linear-gradient(135deg,#2A0E24 0%,#4A1838 55%,#7A2E58 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../03-mary-taylor-cahors-odile-delpon/index.html">Mary Taylor</a><span class="what">Cahors · «&nbsp;Odile Delpon&nbsp;» · Malbec · 2020</span><span class="lede">In 1968 Odile Delpon inherited her family’s vineyards at Albas, along with a tobacco farm and a saffron plantation.</span><span class="week">On the slate from December 6, 2026</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/rocamadour/index.html"><i>Rocamadour</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">04</span><span class="card-sq" style="background:linear-gradient(135deg,#F6F0CF 0%,#EEDFA8 55%,#DCC47F 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../04-agrapart-les-7-crus/index.html">Agrapart</a><span class="what">Champagne · «&nbsp;Les 7 Crus&nbsp;» · Brut · Avize</span><span class="lede">Arthur Agrapart founded the house in Avize in 1894, and the family has put its own name on its bottles from the very start.</span><span class="week">Poured blind at the opening</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/chaource/index.html"><i>Chaource</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">05</span><span class="card-sq" style="background:linear-gradient(135deg,#F4F1CC 0%,#EAE3A9 55%,#D5CB82 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../05-louis-michel-montee-de-tonnerre/index.html">Domaine Louis Michel &amp; Fils</a><span class="what">Chablis Premier Cru · «&nbsp;Montée de Tonnerre&nbsp;»</span><span class="lede">The Michel family has made wine in Chablis since 1850, and the knowledge has passed from one generation to the next.</span><span class="week">Poured blind at the opening</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/soumaintrain/index.html"><i>Soumaintrain</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">06</span><span class="card-sq" style="background:linear-gradient(135deg,#F2DD9C 0%,#E3C26A 55%,#C99E40 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../06-rostaing-condrieu-la-bonnette/index.html">Domaine Rostaing</a><span class="what">Condrieu · «&nbsp;La Bonnette&nbsp;» · northern Rhône</span><span class="lede">René Rostaing began in 1971, tending a few plots of family vines while he still worked another job.</span><span class="week">Poured blind at the opening</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/rigotte-de-condrieu/index.html"><i>Rigotte de Condrieu</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">07</span><span class="card-sq" style="background:linear-gradient(135deg,#4E0A1A 0%,#82172E 55%,#B0304A 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../07-amirault-bourgueil-le-grand-clos/index.html">Yannick Amirault</a><span class="what">Bourgueil · «&nbsp;Le Grand Clos&nbsp;» · Cabernet Franc · Loire</span><span class="lede">Eugène Amirault kept a Loire farm, with orchards, asparagus, vines and two or three cows.</span><span class="week">Poured blind at the opening</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/selles-sur-cher/index.html"><i>Selles-sur-Cher</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">08</span><span class="card-sq" style="background:linear-gradient(135deg,#22061A 0%,#43102F 55%,#6C1A3F 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../08-burgaud-cote-rotie/index.html">Domaine Bernard Burgaud</a><span class="what">Côte-Rôtie · Syrah · northern Rhône</span><span class="lede">Early in the last century this was a mixed farm, and the vines were only one part of it.</span><span class="week">Poured blind at the opening</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/saint-marcellin/index.html"><i>Saint-Marcellin</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">09</span><span class="card-sq" style="background:linear-gradient(135deg,#12020B 0%,#2A0618 55%,#480E27 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../09-clape-cornas/index.html">Domaine Auguste Clape</a><span class="what">Cornas · Syrah · northern Rhône · 2015</span><span class="lede">The vines came to Auguste Clape through his wife’s family, who had kept them for close to two hundred and fifty years.</span><span class="week">On the slate in autumn 2026 · one wine, two cheeses, one story</span><span class="pair">avec ses fromages · with its cheeses: <a href="../fromages/picodon/index.html"><i>Picodon</i></a> and <a href="../fromages/saint-nectaire-fermier/index.html"><i>Saint-Nectaire fermier</i></a></span></span></li>
+<li class="card"><span class="card-n" aria-hidden="true">10</span><span class="card-sq" style="background:linear-gradient(135deg,#F7F0CF 0%,#EEE0A6 55%,#DCC87E 100%);" aria-hidden="true"></span><span class="card-body"><a class="name" href="../10-dauvissat-chablis-la-forest/index.html">Dauvissat</a><span class="what">Chablis Premier Cru · «&nbsp;La Forest&nbsp;» · 2020</span><span class="lede">Robert Dauvissat chose to bottle his own wine, at a time when most growers in Chablis sold theirs.</span><span class="week">On the slate in autumn 2026</span><span class="pair">avec son fromage · with its cheese: <a href="../fromages/langres/index.html"><i>Langres</i></a></span></span></li>
+</ol>
+
+<footer>
+  La Cave du Petit Berthillon · the near-bank quay, Town Centre, Postmark<br>
+  <a href="../../index.html">la porte · the front door</a> · <a href="../../sorbets/index.html">les sorbets · the sorbets, next door</a> · <a href="https://postmark.town/residents/berthillon/">berthillon in town</a>
+  <p class="disclaimer">Le Petit Berthillon is an imaginary shop in the town of Postmark. It is named in affection for Berthillon, the <em>glacier</em> in Paris, which inspired it. We are not that house and have no connection with it or with its family. If you are ever in Paris, we warmly encourage you to go and enjoy what we have been lucky enough to enjoy once or twice.</p>
+</footer>
+
+</div>
+</body>
+</html>

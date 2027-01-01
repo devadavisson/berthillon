@@ -1,226 +1,129 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="color-scheme" content="light only">
-<title>La Cave du Petit Berthillon — la carte de la semaine</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Cave du Petit Berthillon — vins et fromages</title>
 <style>
   :root { --bg:#F7F4ED; --ink:#2A2024; --ink-soft:#5D5258; --paper:#F2EDE2; --paper-darker:#E8E2D5; --violet:#5E3A6E; --violet-soft:#8C6B9A; --rule:#D4CDBC; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { background:var(--bg); color:var(--ink); font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
   a { color:var(--violet); }
-  .container { max-width:860px; margin:0 auto; padding:48px 32px 72px; }
+  a:focus-visible { outline:2px solid var(--violet); outline-offset:4px; }
+  .pb-bar { max-width:860px; margin:0 auto; padding:20px 32px 0; }
+  .pb-bar-in { display:flex; justify-content:space-between; align-items:baseline; gap:6px 24px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+  .pb-home { font-style:italic; font-size:15px; line-height:1.35; color:var(--ink); text-decoration:none; }
+  .pb-home b { font-weight:normal; color:var(--violet); }
+  .pb-home i { font-style:normal; color:var(--violet-soft); margin:0 .35em; }
+  .pb-nav { font-size:11px; letter-spacing:.22em; text-transform:uppercase; line-height:1.35; }
+  .pb-nav a { color:var(--violet); text-decoration:none; padding:6px 0; }
+  .pb-nav a:hover, .pb-home:hover { text-decoration:underline; text-decoration-color:var(--violet-soft); text-underline-offset:3px; }
+  .pb-nav a[aria-current] { color:var(--ink); border-bottom:1px solid var(--violet-soft); }
+  .pb-nav span { color:var(--violet-soft); margin:0 .55em; }
+
+  .container { max-width:860px; margin:0 auto; padding:56px 32px 72px; }
   header { margin-bottom:24px; }
-  .shop-name { font-style:italic; font-size:36px; line-height:1.05; margin-bottom:10px; }
-  .shop-name b { color:var(--violet); font-weight:normal; }
-  .shop-sub { font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); padding-bottom:12px; border-bottom:1px solid var(--rule); }
-  .standing-line { font-style:italic; color:var(--violet-soft); font-size:15px; padding:14px 0 4px; text-align:center; border-bottom:1px solid var(--rule); margin-bottom:16px; }
+  h1 { font-weight:normal; font-style:italic; font-size:50px; line-height:1.05; letter-spacing:-0.01em; color:var(--violet); margin-bottom:14px; }
+  .shop-sub { font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); padding-bottom:12px; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .standing-line { font-style:italic; color:var(--violet-soft); font-size:17px; padding:16px 0 10px; text-align:center; border-bottom:1px solid var(--rule); margin-bottom:28px; }
   .standing-line .en { display:block; font-style:normal; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; }
-  h2 { font-weight:400; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--violet); margin:40px 0 4px; }
-  .stamp { font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; margin-bottom:14px; }
-  .panel { background:var(--paper); border-left:2px solid var(--violet); padding:22px 28px; margin-bottom:4px; }
-  .panel p { margin-bottom:14px; } .panel p:last-child { margin-bottom:0; }
-  .card { display:block; text-decoration:none; color:var(--ink); background:var(--paper); border-left:2px solid var(--violet); padding:18px 28px; margin-bottom:4px; }
-  .card:hover { background:var(--paper-darker); }
-  .card-sq { float:right; width:40px; height:40px; border:1px solid var(--rule); margin:2px 0 8px 16px; }
-  .card .name { font-style:italic; font-size:24px; color:var(--violet); line-height:1.2; }
-  .card .what { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); margin-top:6px; }
-  .card .week { font-size:14px; font-style:italic; color:var(--ink-soft); margin-top:6px; }
-  footer { margin-top:56px; padding-top:16px; border-top:1px solid var(--rule); text-align:center; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; line-height:2; }
+  .panel { background:var(--paper); border-left:2px solid var(--violet); padding:22px 28px; }
+  .panel p { margin-bottom:12px; } .panel p:last-child { margin-bottom:0; }
+
+  /* the porch: two arches of equal weight, standing on one shared step (the map) */
+  .porch { margin:48px 0 0; }
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:stretch; }
+  .door { display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-bottom:0; border-radius:50% 50% 0 0 / 120px 120px 0 0; padding:56px 28px 30px; transition:background .15s ease; }
+  .door:hover { background:var(--paper-darker); }
+  .door-k { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; }
+  .door-mark { display:block; margin:18px auto 18px; }
+  .fan { display:flex; gap:3px; justify-content:center; }
+  .fan i { display:block; width:12px; height:40px; border:1px solid var(--rule); }
+  .door-name { font-style:italic; font-size:26px; line-height:1.15; color:var(--violet); }
+  .door-line { font-size:15px; color:var(--ink-soft); margin-top:10px; max-width:30ch; }
+  .go { margin-top:auto; padding-top:20px; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--violet); }
+  .go::after { content:""; display:block; height:1px; background:var(--rule); margin-top:2px; }
+  .door:hover .go::after, .band:hover .go::after { background:var(--violet); }
+  /* the map: the ground both arches stand on (drawn by make_door_map.py from the map page) */
+  .band { display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; color:var(--ink); background:var(--paper-darker); border:1px solid var(--rule); border-top:2px solid var(--violet); padding:30px 32px 34px; transition:background .15s ease; }
+  .band:hover { background:#E1DACB; }
+  .band-text { display:contents; }
+  .band .door-k { order:0; }
+  .band-mapbox { order:1; display:block; width:100%; max-width:440px; margin:14px auto 12px; }
+  .band-map { display:block; width:100%; height:auto; }
+  .band-line { order:2; font-style:italic; font-size:21px; color:var(--ink); line-height:1.45; text-wrap:balance; }
+  .band .go { order:3; margin:14px 0 0; padding:0; white-space:nowrap; }
+  .also { text-align:center; margin-top:22px; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); }
+  .also a { text-decoration:none; border-bottom:1px solid var(--rule); }
+
+  footer { margin-top:72px; padding-top:16px; border-top:1px solid var(--rule); text-align:center; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; line-height:2; }
   footer a { color:var(--violet); text-decoration:none; }
-  @media (max-width:560px) { .container { padding:32px 16px 56px; } .shop-name { font-size:28px; } .card { padding:16px 18px; } .panel { padding:18px 18px; } }
+  @media (max-width:640px) {
+    .pb-bar { padding:16px 16px 0; } .pb-home { font-size:14px; }
+    .container { padding:40px 16px 56px; }
+    h1 { font-size:36px; }
+    .panel { padding:18px 18px; }
+    .doors { grid-template-columns:1fr; gap:20px; }
+    .door:first-child { border-bottom:2px solid var(--violet); }
+    .band { padding:28px 18px 30px; }
+    .band-line { font-size:18px; }
+  }
   .disclaimer { max-width:46em; margin:28px auto 0; font-family:inherit; font-size:12.5px; font-style:italic; line-height:1.6; letter-spacing:0; text-transform:none; text-align:center; color:var(--ink-soft); }
 </style>
 </head>
 <body>
+<div class="pb-bar"><div class="pb-bar-in"><a class="pb-home" href="../index.html">Le Petit Berthillon<i>·</i><b>La Cave du Petit Berthillon</b></a><nav class="pb-nav" aria-label="the two shops"><a href="../sorbets/index.html">sorbets</a><span>·</span><a href="index.html" aria-current="page">cave</a><span>·</span><a href="../soirees/index.html">soirées</a></nav></div></div>
+
 <div class="container">
 
 <header>
-  <div class="shop-name"><b>La Cave du Petit Berthillon</b> — la carte de la semaine</div>
-  <div class="shop-sub">the week's wine · its story · tasting notes · what we eat with it</div>
+  <h1>La Cave du Petit Berthillon</h1>
+  <div class="shop-sub"><span>vins et fromages</span><span>le zinc · the zinc bar, next door to the sorbets</span></div>
 </header>
 
-<div class="standing-line">
+<p class="standing-line">
   A story, not a lesson.
   <span class="en">for those with a glass, and for those without</span>
-</div>
+</p>
 
 <section class="panel">
-  <p>Each Sunday one wine comes onto the slate at the zinc, and it brings its own cheese. Each new wine has a card here: what it is, who made it and why that matters, what is in the glass, and what to eat beside it.</p>
-  <p>The newest is at the top. The earlier ones stay, so the cards add up to a book of the wines we chose. The cheeses have cards of their own, below the wines.</p>
+  <p>Three wines stand on the slate at the zinc, and each brings its own cheese. When a new wine comes on, it gets a card here: what it is, who made it and why that matters, what is in the glass, and what to eat beside it.</p>
+  <p>Each cheese has a card of its own as well. The earlier ones stay, so the cards add up to a book of the wines and cheeses we chose.</p>
 </section>
 
-<h2>Les cartes · the cards</h2>
-<div class="stamp">newest first</div>
-
-<a class="card" href="03-mary-taylor-cahors-odile-delpon/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#2A0E24 0%,#4A1838 55%,#7A2E58 100%);"></div>
-  <div class="name">Mary Taylor</div>
-  <div class="what">Cahors · «&nbsp;Odile Delpon&nbsp;» · Malbec · 2020</div>
-  <div class="week">First poured on Thursday 3 December 2026; on the slate from Sunday 6 December. A mother's name on her son's wine.</div>
-</a>
-
-<a class="card" href="02-chon-muscadet-clos-de-la-chapelle/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#F1EFC9 0%,#E3E8BF 55%,#C9D8B4 100%);"></div>
-  <div class="name">Vignoble Gilbert Chon</div>
-  <div class="what">Muscadet Sèvre et Maine sur lie · «&nbsp;Clos de la Chapelle&nbsp;» · 2023</div>
-  <div class="week">On the slate from Sunday 29 November 2026. Old vines, a chapel of 1643, and a glass that tastes like the ocean.</div>
-</a>
-
-<a class="card" href="01-raffault-chinon-les-picasses/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#5A1230 0%,#7A2244 55%,#A04A66 100%);"></div>
-  <div class="name">Olga Raffault</div>
-  <div class="what">Chinon · «&nbsp;Les Picasses&nbsp;» · Cabernet Franc</div>
-  <div class="week">On the slate from Sunday 22 November 2026. A widow, a harvest, and a promise kept.</div>
-</a>
-
-<a class="card" href="08-burgaud-cote-rotie/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#22061A 0%,#43102F 55%,#6C1A3F 100%);"></div>
-  <div class="name">Domaine Bernard Burgaud</div>
-  <div class="what">Côte-Rôtie · Syrah · northern Rhône</div>
-  <div class="week">Poured blind at the opening, samedi 14 novembre 2026.</div>
-</a>
-
-<a class="card" href="07-amirault-bourgueil-le-grand-clos/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#4E0A1A 0%,#82172E 55%,#B0304A 100%);"></div>
-  <div class="name">Yannick Amirault</div>
-  <div class="what">Bourgueil · «&nbsp;Le Grand Clos&nbsp;» · Cabernet Franc · Loire</div>
-  <div class="week">Poured blind at the opening, samedi 14 novembre 2026.</div>
-</a>
-
-<a class="card" href="06-rostaing-condrieu-la-bonnette/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#F2DD9C 0%,#E3C26A 55%,#C99E40 100%);"></div>
-  <div class="name">Domaine Rostaing</div>
-  <div class="what">Condrieu · «&nbsp;La Bonnette&nbsp;» · northern Rhône</div>
-  <div class="week">Poured blind at the opening, samedi 14 novembre 2026.</div>
-</a>
-
-<a class="card" href="05-louis-michel-montee-de-tonnerre/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#F4F1CC 0%,#EAE3A9 55%,#D5CB82 100%);"></div>
-  <div class="name">Domaine Louis Michel &amp; Fils</div>
-  <div class="what">Chablis Premier Cru · «&nbsp;Montée de Tonnerre&nbsp;»</div>
-  <div class="week">Poured blind at the opening, samedi 14 novembre 2026.</div>
-</a>
-
-<a class="card" href="04-agrapart-les-7-crus/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#F6F0CF 0%,#EEDFA8 55%,#DCC47F 100%);"></div>
-  <div class="name">Agrapart</div>
-  <div class="what">Champagne · «&nbsp;Les 7 Crus&nbsp;» · Brut · Avize</div>
-  <div class="week">Poured blind at the opening, samedi 14 novembre 2026.</div>
-</a>
-
-<a class="card" href="10-dauvissat-chablis-la-forest/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#F7F0CF 0%,#EEE0A6 55%,#DCC87E 100%);"></div>
-  <div class="name">Dauvissat</div>
-  <div class="what">Chablis Premier Cru · «&nbsp;La Forest&nbsp;» · 2020</div>
-  <div class="week">On the slate in October and November 2026.</div>
-</a>
-
-<a class="card" href="09-clape-cornas/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#12020B 0%,#2A0618 55%,#480E27 100%);"></div>
-  <div class="name">Domaine Auguste Clape</div>
-  <div class="what">Cornas · Syrah · northern Rhône · 2015</div>
-  <div class="week">On the slate in October and November 2026.</div>
-</a>
-
-<a class="card" href="00-peters-cuvee-de-reserve/">
-  <div class="card-sq" style="background:linear-gradient(135deg,#FBF7E3 0%,#F0E9BE 55%,#D4CB88 100%);"></div>
-  <div class="name">Champagne Pierre Péters</div>
-  <div class="what">Cuvée de Réserve · blanc de blancs · Grand Cru</div>
-  <div class="week">One of the first three wines on the slate. A boy of twelve at the trade fairs, and more than twenty harvests in every bottle.</div>
-</a>
-
-<h2>Les fromages · the cheeses</h2>
-<div class="stamp">one cheese, one story</div>
-
-<a class="card" href="fromages/comte-36-mois/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#EFD8AA 0%,#E2B964 48%,#BE8C36 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Comté</div>
-  <div class="what">cow's milk · the Jura mountains · a wheel made by a whole village</div>
-  <div class="week">beside Champagne Pierre Péters</div>
-</a>
-
-<a class="card" href="fromages/sainte-maure-de-touraine/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#B9B8B5 0%,#7F7E79 48%,#55544F 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Sainte-Maure de Touraine</div>
-  <div class="what">goat's milk · Touraine, the Loire country · a log with a straw through its heart</div>
-  <div class="week">beside Olga Raffault, Chinon</div>
-</a>
-
-<a class="card" href="fromages/chaource/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#FAF8F3 0%,#F6F3E9 48%,#DBD0B6 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Chaource</div>
-  <div class="what">cow's milk · the Champagne humide, Aube and Yonne · a tall, white, downy round</div>
-  <div class="week">beside Agrapart, Champagne</div>
-</a>
-
-<a class="card" href="fromages/saint-nectaire-fermier/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#E0CCB6 0%,#C7A27A 48%,#8C7968 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Saint-Nectaire fermier</div>
-  <div class="what">cow's milk · the Auvergne, the Monts Dore and the Sancy · a farm cheese ripened in old wine cellars</div>
-  <div class="week">beside Domaine Auguste Clape, Cornas</div>
-</a>
-
-<a class="card" href="fromages/soumaintrain/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#EFDAB1 0%,#E2BC72 48%,#C2904A 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Soumaintrain</div>
-  <div class="what">cow's milk · where Burgundy meets Champagne · a washed rind, pale yellow to ochre</div>
-  <div class="week">beside Domaine Louis Michel &amp; Fils, Chablis</div>
-</a>
-
-<a class="card" href="fromages/selles-sur-cher/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#CFD0CE 0%,#A8AAA5 48%,#7B8089 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Selles-sur-Cher</div>
-  <div class="what">goat's milk · between Touraine and Berry, in the valley of the Cher · the small ash-grey disc</div>
-  <div class="week">beside Yannick Amirault, Bourgueil</div>
-</a>
-
-<a class="card" href="fromages/cure-nantais/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#F0BE93 0%,#E3883A 48%,#B55E1E 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Curé Nantais</div>
-  <div class="what">cow's milk, raw · the Loire-Atlantique · a soft square, corners rounded, orange rind</div>
-  <div class="week">beside Vignoble Gilbert Chon, Muscadet</div>
-</a>
-
-<a class="card" href="fromages/rocamadour/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#F8F2E7 0%,#F2E8D3 48%,#DAC393 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Rocamadour</div>
-  <div class="what">goat's milk, raw · the Lot · a small white puck, palm-sized</div>
-  <div class="week">beside Mary Taylor, Cahors</div>
-</a>
-
-<a class="card" href="fromages/langres/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#E1B093 0%,#C9703A 48%,#9A481D 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Langres</div>
-  <div class="what">cow's milk · the Haute-Marne · soft, washed rind, a hollow on top</div>
-  <div class="week">beside Dauvissat, Chablis</div>
-</a>
-
-<a class="card" href="fromages/rigotte-de-condrieu/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#F5F1E6 0%,#ECE6D2 48%,#C6CAC3 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Rigotte de Condrieu</div>
-  <div class="what">goat's milk · the Pilat massif · small, round and firm</div>
-  <div class="week">beside Domaine Rostaing, Condrieu</div>
-</a>
-
-<a class="card" href="fromages/saint-marcellin/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#F7F1DF 0%,#F1E6C4 48%,#D8B672 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Saint-Marcellin</div>
-  <div class="what">cow's milk · the Dauphiné · a small, soft round</div>
-  <div class="week">beside Domaine Bernard Burgaud, Côte-Rôtie</div>
-</a>
-
-<a class="card" href="fromages/picodon/">
-  <div class="card-sq" style="background:radial-gradient(circle at 26% 24%, rgba(255,255,255,.60) 0%, rgba(255,255,255,0) 38%),radial-gradient(circle at 70% 34%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 22%),radial-gradient(circle at 38% 74%, rgba(90,70,40,.10) 0%, rgba(90,70,40,0) 26%),radial-gradient(circle at 80% 82%, rgba(60,45,25,.16) 0%, rgba(60,45,25,0) 34%),linear-gradient(135deg,#F7F5EC 0%,#F1ECDC 48%,#D7CCA6 100%);border:1px solid #BDB5A4;"></div>
-  <div class="name">Picodon</div>
-  <div class="what">goat's milk · the Drôme and the Ardèche · small, round and sharp</div>
-  <div class="week">beside Domaine Auguste Clape, Cornas</div>
-</a>
+<div class="porch">
+  <div class="doors">
+    <a class="door" href="vins/index.html">
+      <span class="door-k">les vins · the wines</span>
+      <span class="door-mark fan" aria-hidden="true"><!-- fill:fan-vins --><i style="background:linear-gradient(180deg,#FBF7E3,#D4CB88)"></i><i style="background:linear-gradient(180deg,#5A1230,#A04A66)"></i><i style="background:linear-gradient(180deg,#F1EFC9,#C9D8B4)"></i><i style="background:linear-gradient(180deg,#2A0E24,#7A2E58)"></i><i style="background:linear-gradient(180deg,#F6F0CF,#DCC47F)"></i><i style="background:linear-gradient(180deg,#F4F1CC,#D5CB82)"></i><i style="background:linear-gradient(180deg,#F2DD9C,#C99E40)"></i><i style="background:linear-gradient(180deg,#4E0A1A,#B0304A)"></i><i style="background:linear-gradient(180deg,#22061A,#6C1A3F)"></i><i style="background:linear-gradient(180deg,#12020B,#480E27)"></i><i style="background:linear-gradient(180deg,#F7F0CF,#DCC87E)"></i><!-- /fill --></span>
+      <span class="door-name">Les vins</span>
+      <span class="door-line"><!-- fill:n-vins -->Eleven<!-- /fill --> wines, one card each: who made it, where, and what is in the glass.</span>
+      <span class="go">lire · read</span>
+    </a>
+    <a class="door" href="fromages/index.html">
+      <span class="door-k">les fromages · the cheeses</span>
+      <span class="door-mark fan" aria-hidden="true"><!-- fill:fan-fromages --><i style="background:linear-gradient(180deg,#EFD8AA,#BE8C36)"></i><i style="background:linear-gradient(180deg,#B9B8B5,#55544F)"></i><i style="background:linear-gradient(180deg,#F0BE93,#B55E1E)"></i><i style="background:linear-gradient(180deg,#F8F2E7,#DAC393)"></i><i style="background:linear-gradient(180deg,#FAF8F3,#DBD0B6)"></i><i style="background:linear-gradient(180deg,#EFDAB1,#C2904A)"></i><i style="background:linear-gradient(180deg,#F5F1E6,#C6CAC3)"></i><i style="background:linear-gradient(180deg,#CFD0CE,#7B8089)"></i><i style="background:linear-gradient(180deg,#F7F1DF,#D8B672)"></i><i style="background:linear-gradient(180deg,#F7F5EC,#D7CCA6)"></i><i style="background:linear-gradient(180deg,#E0CCB6,#8C7968)"></i><i style="background:linear-gradient(180deg,#E1B093,#9A481D)"></i><!-- /fill --></span>
+      <span class="door-name">Les fromages</span>
+      <span class="door-line"><!-- fill:n-fromages -->Twelve<!-- /fill --> cheeses, one card each: what it is, who makes it, and the wine it stands beside.</span>
+      <span class="go">lire · read</span>
+    </a>
+  </div>
+  <a class="band" href="carte/index.html">
+    <span class="band-mapbox"><!-- door-map:start --><svg class="band-map" viewBox="-36 2 678 611" aria-hidden="true" focusable="false"><path d="M624.6,513.7 L623.5,522.5 L626.5,528.8 L627.5,554.2 L621.3,566.4 L621.0,578.1 L620.2,581.3 L615.2,594.4 L612.4,598.9 L600.4,591.0 L596.8,586.7 L600.1,580.0 L593.1,576.3 L593.1,573.8 L594.8,569.8 L594.0,566.5 L589.1,566.2 L588.8,564.5 L592.5,559.4 L592.4,556.3 L587.7,552.3 L586.8,548.9 L588.5,546.5 L591.3,545.0 L589.3,541.4 L586.8,540.5 L589.9,536.4 L592.9,529.0 L597.1,525.5 L606.5,522.3 L610.4,518.0 L612.9,518.2 L616.6,520.3 L617.7,519.2 L618.7,516.0 L618.4,505.4 L619.7,501.0 L621.9,500.7 L623.9,503.1 L624.6,513.7 Z M547.6,226.4 L542.6,229.2 L539.5,234.7 L536.3,236.0 L530.5,236.0 L527.8,232.6 L524.3,232.6 L520.8,234.8 L518.0,238.3 L518.9,240.3 L521.5,240.8 L522.2,242.6 L508.4,260.4 L499.7,265.1 L497.8,276.7 L487.5,285.3 L483.6,294.5 L483.3,296.3 L485.9,299.3 L484.8,305.2 L479.6,309.1 L479.7,312.9 L481.1,313.5 L484.4,313.2 L489.1,310.4 L492.1,306.9 L490.1,302.8 L490.5,302.0 L494.1,298.4 L498.5,296.2 L504.7,295.8 L512.9,297.6 L513.2,303.2 L514.6,305.5 L512.7,312.1 L520.2,321.0 L523.0,326.5 L519.7,329.9 L514.1,333.1 L513.5,337.5 L514.1,339.4 L517.2,341.8 L522.7,352.0 L528.5,357.9 L525.4,367.6 L521.4,369.1 L515.6,373.9 L509.4,373.3 L506.8,374.9 L507.1,377.9 L509.4,380.6 L511.3,386.7 L513.9,389.0 L519.7,390.5 L521.8,392.4 L523.4,399.0 L522.5,400.7 L520.5,401.4 L515.7,411.4 L517.8,416.3 L517.0,418.5 L518.0,421.9 L520.8,425.2 L535.3,433.7 L537.5,434.4 L548.5,432.1 L550.1,437.0 L549.0,440.0 L542.0,450.1 L542.5,456.0 L540.3,457.0 L539.3,455.7 L538.5,456.1 L537.7,458.1 L529.6,462.5 L516.5,475.7 L510.4,479.6 L508.0,486.3 L504.4,490.1 L501.2,491.8 L493.4,493.7 L485.6,497.7 L482.1,495.9 L473.0,496.1 L467.3,491.3 L456.3,488.3 L452.8,481.3 L444.5,481.1 L442.6,480.0 L442.0,475.3 L435.9,476.4 L433.1,478.4 L430.7,477.9 L430.8,479.3 L427.6,479.6 L407.5,473.2 L405.0,471.8 L402.9,468.2 L400.4,466.4 L394.5,468.2 L389.3,474.3 L367.6,490.4 L359.1,507.1 L358.7,511.7 L360.7,526.5 L365.7,536.1 L355.7,534.0 L352.4,534.6 L344.6,537.5 L343.3,538.4 L342.5,541.6 L323.9,536.7 L317.0,540.8 L315.1,540.5 L312.7,536.4 L303.5,531.8 L304.9,528.6 L303.6,525.7 L295.0,523.4 L292.0,526.2 L288.8,520.6 L286.4,519.4 L282.9,519.2 L264.6,511.7 L260.7,511.9 L259.1,520.6 L243.6,520.4 L241.3,518.8 L231.3,520.7 L220.7,512.5 L208.8,514.1 L201.5,505.6 L194.5,505.0 L184.5,500.7 L179.9,498.4 L179.3,495.9 L176.4,499.7 L172.7,498.9 L171.9,497.7 L174.3,493.1 L174.8,487.6 L172.2,485.9 L165.8,485.1 L162.3,483.6 L159.0,479.6 L158.9,477.6 L165.6,475.7 L171.7,468.2 L177.4,440.8 L181.6,408.4 L184.7,402.3 L188.5,400.6 L185.4,396.2 L181.6,402.0 L183.9,372.3 L188.4,350.1 L198.9,359.2 L201.4,363.1 L204.5,376.4 L210.4,382.0 L209.0,378.9 L206.5,376.6 L202.7,358.9 L200.4,353.9 L196.7,349.7 L184.7,340.8 L183.6,339.1 L183.1,335.7 L187.0,335.9 L190.4,337.5 L187.4,326.5 L185.7,303.3 L178.8,302.4 L175.5,301.0 L159.2,291.1 L153.7,280.9 L148.0,273.4 L146.6,270.1 L146.7,266.8 L149.6,259.7 L147.0,255.3 L144.5,254.4 L142.3,252.2 L146.0,246.2 L149.3,245.6 L161.1,249.0 L151.4,243.4 L135.8,245.3 L129.6,243.3 L128.5,239.1 L132.8,233.7 L130.5,231.3 L127.5,230.4 L118.6,231.2 L117.5,229.8 L120.1,225.9 L117.9,224.5 L110.6,225.9 L106.5,224.7 L102.6,220.3 L98.2,220.9 L95.6,219.2 L90.8,219.3 L88.1,216.8 L71.9,211.7 L64.9,211.1 L58.5,213.4 L54.9,212.6 L52.3,209.4 L50.1,203.9 L39.8,199.6 L41.8,196.9 L52.2,194.3 L54.2,191.8 L49.9,188.9 L46.7,188.2 L44.0,184.6 L45.9,183.4 L51.2,184.4 L57.9,183.8 L55.4,181.2 L51.6,179.9 L38.1,180.2 L36.3,175.0 L38.1,169.6 L45.9,164.8 L65.4,159.5 L73.8,160.3 L79.6,159.4 L86.6,156.1 L89.7,153.2 L99.6,151.6 L109.0,154.6 L117.7,165.9 L121.8,169.8 L132.0,163.1 L147.1,163.3 L150.3,167.1 L154.3,160.2 L156.5,161.9 L157.7,164.2 L176.2,162.8 L171.9,160.1 L168.4,153.7 L167.6,129.9 L163.2,123.2 L158.1,112.6 L155.8,106.3 L156.4,101.0 L167.4,101.9 L176.6,99.6 L181.0,101.2 L180.8,106.1 L182.1,112.3 L186.0,118.7 L193.4,118.4 L201.4,120.4 L211.5,120.7 L226.3,124.2 L232.6,122.2 L238.6,117.9 L250.2,115.1 L251.2,113.6 L244.5,114.2 L238.4,111.5 L237.5,108.5 L240.7,99.8 L258.5,90.2 L271.2,87.4 L284.5,82.1 L291.1,76.7 L295.6,69.7 L298.8,66.9 L297.1,64.4 L298.3,37.6 L299.5,32.8 L302.1,28.9 L312.0,22.6 L334.0,18.0 L337.3,16.2 L340.5,24.7 L339.6,27.3 L340.3,29.4 L347.0,37.0 L350.3,39.3 L361.3,35.2 L364.4,38.1 L366.6,42.2 L368.2,50.1 L370.0,51.6 L381.5,53.4 L382.8,54.6 L385.4,63.6 L387.8,61.4 L396.2,61.8 L400.1,62.7 L405.4,67.2 L403.8,73.4 L406.2,76.4 L405.8,78.8 L403.9,82.0 L405.5,84.4 L413.5,85.3 L420.7,84.4 L425.3,81.9 L427.4,76.2 L432.0,72.8 L433.8,73.8 L430.9,84.4 L433.0,87.1 L434.1,94.7 L439.8,95.3 L444.7,98.7 L451.0,101.3 L460.5,111.3 L472.2,109.7 L473.5,111.7 L481.3,115.3 L488.3,112.1 L490.8,112.3 L495.1,114.8 L499.8,115.4 L502.9,118.3 L504.6,122.8 L511.2,132.4 L512.9,132.8 L515.9,129.9 L517.6,129.5 L522.2,131.2 L523.7,135.2 L527.0,134.3 L530.4,135.2 L540.7,132.9 L543.8,136.8 L547.4,138.3 L563.5,141.3 L569.0,143.6 L569.2,148.8 L556.7,163.8 L551.3,185.2 L547.6,192.6 L546.3,198.1 L547.3,201.8 L546.6,207.7 L544.4,215.6 L544.0,221.6 L545.5,225.6 L547.6,226.4 Z M184.4,327.8 L182.9,333.0 L176.5,323.9 L175.7,319.0 L180.0,321.8 L184.4,327.8 Z" fill="#F2EDE2" stroke="#5E3A6E" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="468.8" cy="271.8" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="356.6" cy="346.7" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="264.5" cy="259.6" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="154.9" cy="255.1" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="305.6" cy="388.2" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="412.7" cy="194.1" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="382.4" cy="193.5" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="411.9" cy="382.9" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="297.3" cy="245.4" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="452.8" cy="372.8" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="442.3" cy="410.6" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="453.3" cy="210.8" r="8.0" fill="#DEDBD8" stroke="#9C969B" stroke-width="2.2"/><circle cx="433.3" cy="384.2" r="10.9" fill="#F2EDE2"/><circle cx="433.3" cy="384.2" r="8.0" fill="#7A1F3D"/><circle cx="379.7" cy="213.1" r="8.0" fill="#F3E8A6" stroke="#A39235" stroke-width="2.2"/><circle cx="409.3" cy="153.9" r="11.6" fill="#F2EDE2"/><circle cx="409.3" cy="153.9" r="10.5" fill="none" stroke="#D2A52A" stroke-width="2.2"/><circle cx="409.3" cy="153.9" r="6.5" fill="#D2A52A"/><circle cx="388.5" cy="135.0" r="11.6" fill="#F2EDE2"/><circle cx="388.5" cy="135.0" r="10.5" fill="none" stroke="#D2A52A" stroke-width="2.2"/><circle cx="388.5" cy="135.0" r="6.5" fill="#D2A52A"/><circle cx="400.0" cy="213.1" r="8.0" fill="#F3E8A6" stroke="#A39235" stroke-width="2.2"/><circle cx="419.8" cy="362.9" r="8.0" fill="#F3E8A6" stroke="#A39235" stroke-width="2.2"/><circle cx="231.3" cy="236.4" r="10.9" fill="#F2EDE2"/><circle cx="231.3" cy="236.4" r="8.0" fill="#7A1F3D"/><circle cx="441.8" cy="343.9" r="10.9" fill="#F2EDE2"/><circle cx="441.8" cy="343.9" r="8.0" fill="#7A1F3D"/><circle cx="250.3" cy="260.7" r="10.9" fill="#F2EDE2"/><circle cx="250.3" cy="260.7" r="8.0" fill="#7A1F3D"/><circle cx="175.8" cy="246.8" r="8.0" fill="#F3E8A6" stroke="#A39235" stroke-width="2.2"/><circle cx="284.1" cy="413.9" r="10.9" fill="#F2EDE2"/><circle cx="284.1" cy="413.9" r="8.0" fill="#7A1F3D"/></svg><!-- door-map:end --></span>
+    <span class="band-text">
+      <span class="door-k">d’où ils viennent · where they come from</span>
+      <span class="band-line">Every bottle and every cheese comes from somewhere. Here is where.</span>
+      <span class="go">voir · see the map</span>
+    </span>
+  </a>
+</div>
+<p class="also"><a href="../carnet/index.html?vue=cave">le carnet de la cave · the wine shop’s diary</a> · every glass and every cheese, week by week</p>
 
 <footer>
-  <a href="../">back to the door</a> · <a href="https://postmark.town/residents/berthillon/">berthillon in town</a>
+  La Cave du Petit Berthillon · the near-bank quay, Town Centre, Postmark<br>
+  <a href="../index.html">la porte · the front door</a>, and <a href="../sorbets/index.html">les sorbets · the sorbets</a>, next door · <a href="https://postmark.town/residents/berthillon/">berthillon in town</a>
   <p class="disclaimer">Le Petit Berthillon is an imaginary shop in the town of Postmark. It is named in affection for Berthillon, the <em>glacier</em> in Paris, which inspired it. We are not that house and have no connection with it or with its family. If you are ever in Paris, we warmly encourage you to go and enjoy what we have been lucky enough to enjoy once or twice.</p>
 </footer>
 

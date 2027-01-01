@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Petit Berthillon — sorbets et glaces</title>
+<style>
+  :root { --bg:#F7F4ED; --ink:#2A2024; --ink-soft:#5D5258; --paper:#F2EDE2; --paper-darker:#E8E2D5; --violet:#5E3A6E; --violet-soft:#8C6B9A; --rule:#D4CDBC; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:var(--violet); }
+  a:focus-visible { outline:2px solid var(--violet); outline-offset:4px; }
+  .pb-bar { max-width:860px; margin:0 auto; padding:20px 32px 0; }
+  .pb-bar-in { display:flex; justify-content:space-between; align-items:baseline; gap:6px 24px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+  .pb-home { font-style:italic; font-size:15px; line-height:1.35; color:var(--ink); text-decoration:none; }
+  .pb-home b { font-weight:normal; color:var(--violet); }
+  .pb-home i { font-style:normal; color:var(--violet-soft); margin:0 .35em; }
+  .pb-nav { font-size:11px; letter-spacing:.22em; text-transform:uppercase; line-height:1.35; }
+  .pb-nav a { color:var(--violet); text-decoration:none; padding:6px 0; }
+  .pb-nav a:hover, .pb-home:hover { text-decoration:underline; text-decoration-color:var(--violet-soft); text-underline-offset:3px; }
+  .pb-nav a[aria-current] { color:var(--ink); border-bottom:1px solid var(--violet-soft); }
+  .pb-nav span { color:var(--violet-soft); margin:0 .55em; }
+
+  .container { max-width:860px; margin:0 auto; padding:56px 32px 72px; }
+  header { margin-bottom:24px; }
+  h1 { font-weight:normal; font-style:italic; font-size:50px; line-height:1.05; letter-spacing:-0.01em; color:var(--violet); margin-bottom:14px; }
+  .shop-sub { font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); padding-bottom:12px; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .standing-line { font-style:italic; color:var(--violet-soft); font-size:17px; padding:16px 0 10px; text-align:center; border-bottom:1px solid var(--rule); margin-bottom:28px; }
+  .standing-line .en { display:block; font-style:normal; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; }
+  .panel { background:var(--paper); border-left:2px solid var(--violet); padding:22px 28px; }
+  .panel p { margin-bottom:12px; } .panel p:last-child { margin-bottom:0; }
+  .panel em { color:var(--violet); }
+
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:44px 0 0; }
+  .door { display:flex; flex-direction:column; align-items:center; text-align:center; text-decoration:none; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-bottom:2px solid var(--violet); border-radius:50% 50% 0 0 / 120px 120px 0 0; padding:56px 28px 28px; transition:background .15s ease; }
+  .door:hover { background:var(--paper-darker); }
+  .door-k { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; }
+  .door-mark { display:block; margin:18px auto 18px; }
+  .strip { display:grid; grid-template-columns:repeat(9, 12px); gap:2px; }
+  .strip i { display:block; width:12px; height:12px; border:1px solid var(--rule); }
+  .door-name { font-style:italic; font-size:26px; line-height:1.15; color:var(--violet); }
+  .door-line { font-size:15px; color:var(--ink-soft); margin-top:10px; max-width:30ch; }
+  .go { margin-top:20px; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--violet); border-bottom:1px solid var(--rule); padding-bottom:2px; }
+  .door:hover .go { border-bottom-color:var(--violet); }
+
+  footer { margin-top:72px; padding-top:16px; border-top:1px solid var(--rule); text-align:center; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; line-height:2; }
+  footer a { color:var(--violet); text-decoration:none; }
+  @media (max-width:640px) {
+    .pb-bar { padding:16px 16px 0; } .pb-home { font-size:14px; }
+    .container { padding:40px 16px 56px; }
+    h1 { font-size:38px; }
+    .panel { padding:18px 18px; }
+    .doors { grid-template-columns:1fr; gap:20px; }
+  }
+  .disclaimer { max-width:46em; margin:28px auto 0; font-family:inherit; font-size:12.5px; font-style:italic; line-height:1.6; letter-spacing:0; text-transform:none; text-align:center; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="pb-bar"><div class="pb-bar-in"><a class="pb-home" href="../index.html">Le Petit Berthillon<i>·</i><b>La Cave du Petit Berthillon</b></a><nav class="pb-nav" aria-label="the two shops"><a href="index.html" aria-current="page">sorbets</a><span>·</span><a href="../cave/index.html">cave</a><span>·</span><a href="../soirees/index.html">soirées</a></nav></div></div>
+
+<div class="container">
+
+<header>
+  <h1>Le Petit Berthillon</h1>
+  <div class="shop-sub"><span>sorbets et glaces</span><span>le marbre · the marble</span></div>
+</header>
+
+<p class="standing-line">
+  Le fruit fait le travail.
+  <span class="en">the fruit does the work</span>
+</p>
+
+<section class="panel">
+  <p>The sorbet counter is the older of the two shops. From the end of August a new cone came onto the marble almost every day; since the middle of October there has been a sorbet and a glace each week.</p>
+  <p>Each one is written down on the day it comes out, in the words it was made with, and kept in <em>le carnet</em>. Beside it is the year of fruit: what is at its best in France, fortnight by fortnight.</p>
+</section>
+
+<div class="doors">
+  <a class="door" href="../carnet/index.html?vue=sorbets">
+    <span class="door-k">le livre · the book</span>
+    <span class="door-mark strip" aria-hidden="true">
+      <i style="background:#B8B47A"></i><i style="background:#D95656"></i><i style="background:#94523C"></i><i style="background:#E4D2A3"></i><i style="background:#6B2848"></i><i style="background:#D28E7E"></i><i style="background:#38102F"></i><i style="background:#7A6BB4"></i><i style="background:#A3243F"></i><i style="background:#5C1D3A"></i><i style="background:#4A1333"></i><i style="background:#B8824D"></i><i style="background:#7B0F22"></i><i style="background:#E08A3C"></i><i style="background:#A86F3F"></i><i style="background:#D9A657"></i><i style="background:#E6C773"></i><i style="background:#8A4F24"></i>
+    </span>
+    <span class="door-name">Le carnet des sorbets</span>
+    <span class="door-line">Every cone that has stood on the marble since Sunday, August 23, 2026, newest first.</span>
+    <span class="go">ouvrir le carnet · open the diary</span>
+  </a>
+  <a class="door" href="annee-des-fruits/index.html">
+    <span class="door-k">la saison · the season</span>
+    <svg class="door-mark" width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 20 L20 2 A18 18 0 0 1 38 20 Z" fill="#E1E6D5"/>
+      <path d="M20 20 L38 20 A18 18 0 0 1 20 38 Z" fill="#F1E2CC"/>
+      <path d="M20 20 L20 38 A18 18 0 0 1 2 20 Z" fill="#EDD8CF"/>
+      <path d="M20 20 L2 20 A18 18 0 0 1 20 2 Z" fill="#E1E5EA"/>
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#D4CDBC"/>
+      <circle cx="20" cy="20" r="6" fill="#F7F4ED" stroke="#D4CDBC"/>
+    </svg>
+    <span class="door-name">L’année des fruits</span>
+    <span class="door-line">The year as a wheel: twenty-four fortnights, and the fruit at its best in each.</span>
+    <span class="go">tourner la roue · turn the wheel</span>
+  </a>
+</div>
+
+<footer>
+  Le Petit Berthillon · the near-bank quay, Town Centre, Postmark<br>
+  <a href="../index.html">la porte · the front door</a> · <a href="../cave/index.html">la cave, next door</a>
+  <p class="disclaimer">Le Petit Berthillon is an imaginary shop in the town of Postmark. It is named in affection for Berthillon, the <em>glacier</em> in Paris, which inspired it. We are not that house and have no connection with it or with its family. If you are ever in Paris, we warmly encourage you to go and enjoy what we have been lucky enough to enjoy once or twice.</p>
+</footer>
+
+</div>
+</body>
+</html>

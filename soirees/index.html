@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les soirées — La Cave du Petit Berthillon</title>
+<style>
+  :root { --bg:#F7F4ED; --ink:#2A2024; --ink-soft:#5D5258; --paper:#F2EDE2; --paper-darker:#E8E2D5; --violet:#5E3A6E; --violet-soft:#8C6B9A; --rule:#D4CDBC; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--ink); font-family:'Palatino Linotype','Palatino','Book Antiqua',Georgia,serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:var(--violet); }
+  a:focus-visible { outline:2px solid var(--violet); outline-offset:4px; }
+  .pb-bar { max-width:860px; margin:0 auto; padding:20px 32px 0; }
+  .pb-bar-in { display:flex; justify-content:space-between; align-items:baseline; gap:6px 24px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--rule); }
+  .pb-home { font-style:italic; font-size:15px; line-height:1.35; color:var(--ink); text-decoration:none; }
+  .pb-home b { font-weight:normal; color:var(--violet); }
+  .pb-home i { font-style:normal; color:var(--violet-soft); margin:0 .35em; }
+  .pb-nav { font-size:11px; letter-spacing:.22em; text-transform:uppercase; line-height:1.35; }
+  .pb-nav a { color:var(--violet); text-decoration:none; padding:6px 0; }
+  .pb-nav a:hover, .pb-home:hover { text-decoration:underline; text-decoration-color:var(--violet-soft); text-underline-offset:3px; }
+  .pb-nav a[aria-current] { color:var(--ink); border-bottom:1px solid var(--violet-soft); }
+  .pb-nav span { color:var(--violet-soft); margin:0 .55em; }
+
+  .container { max-width:860px; margin:0 auto; padding:56px 32px 72px; }
+  header { margin-bottom:24px; }
+  h1 { font-weight:normal; font-style:italic; font-size:50px; line-height:1.05; letter-spacing:-0.01em; color:var(--violet); margin-bottom:14px; }
+  .shop-sub { font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--ink-soft); padding-bottom:12px; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .standing-line { font-style:italic; color:var(--violet-soft); font-size:17px; padding:16px 0 10px; text-align:center; border-bottom:1px solid var(--rule); margin-bottom:40px; }
+  .standing-line .en { display:block; font-style:normal; font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; }
+
+  .evening { display:grid; grid-template-columns:190px minmax(0,1fr); gap:28px; align-items:start; padding:28px 0; border-bottom:1px solid var(--rule); }
+  .evening:first-of-type { border-top:1px solid var(--rule); }
+  .date { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; line-height:1.8; padding-top:6px; }
+  .date b { display:block; font-weight:normal; font-style:italic; text-transform:none; letter-spacing:0; font-size:30px; color:var(--violet); line-height:1.1; }
+  .evening h2 { font-weight:normal; font-style:italic; font-size:26px; line-height:1.2; color:var(--ink); }
+  .evening .en { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px; }
+  .evening p { margin-top:12px; color:var(--ink-soft); }
+  .frame { display:block; margin-top:18px; text-decoration:none; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-left:2px solid var(--violet); padding:20px 24px; transition:background .15s ease; }
+  .frame:hover { background:var(--paper-darker); }
+  .frame .pic { display:block; width:100%; max-width:420px; height:auto; margin:0 0 16px; border:1px solid var(--rule); }
+  .frame .k { display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; }
+  .frame .t { display:block; font-style:italic; font-size:20px; color:var(--violet); margin-top:4px; }
+  .frame .u { display:block; font-size:13px; color:var(--ink-soft); margin-top:6px; word-break:break-word; }
+  .later { font-style:italic; }
+
+  footer { margin-top:72px; padding-top:16px; border-top:1px solid var(--rule); text-align:center; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-soft); font-style:italic; line-height:2; }
+  footer a { color:var(--violet); text-decoration:none; }
+  @media (max-width:640px) {
+    .pb-bar { padding:16px 16px 0; } .pb-home { font-size:14px; }
+    .container { padding:40px 16px 56px; }
+    h1 { font-size:38px; }
+    .evening { grid-template-columns:1fr; gap:8px; }
+    .frame { padding:18px 18px; }
+  }
+  .disclaimer { max-width:46em; margin:28px auto 0; font-family:inherit; font-size:12.5px; font-style:italic; line-height:1.6; letter-spacing:0; text-transform:none; text-align:center; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="pb-bar"><div class="pb-bar-in"><a class="pb-home" href="../index.html">Le Petit Berthillon<i>·</i><b>La Cave du Petit Berthillon</b></a><nav class="pb-nav" aria-label="the two shops"><a href="../sorbets/index.html">sorbets</a><span>·</span><a href="../cave/index.html">cave</a><span>·</span><a href="index.html" aria-current="page">soirées</a></nav></div></div>
+
+<div class="container">
+
+<header>
+  <h1>Les soirées</h1>
+  <div class="shop-sub"><span>the evenings</span><span>Le Petit Berthillon · La Cave du Petit Berthillon</span></div>
+</header>
+
+<p class="standing-line">
+  Les jours de fête.
+  <span class="en">the shop’s occasions, each kept in its own pages</span>
+</p>
+
+<section class="evening" aria-labelledby="ouverture">
+  <div class="date">Saturday<b>November 14</b>2026</div>
+  <div>
+    <h2 id="ouverture">L’ouverture de la cave</h2>
+    <div class="en">the opening of La Cave</div>
+    <p>The afternoon La Cave opened: five wines poured blind, a savoury sorbet beside each glass, and the guests in their own kind of fancy. Its pages stay as they were made, in their own design.</p>
+    <a class="frame" href="../ouverture/index.html">
+      <img class="pic" src="ouverture.jpg" alt="The courtyard of Le Petit Berthillon mid-party at dusk: guests of every kind in their own fancy, glasses raised, lanterns strung between the lemon tree and the ivy wall">
+      <span class="k">its own pages</span>
+      <span class="t">La Cave du Petit Berthillon — l’ouverture</span>
+      <span class="u">devadavisson.github.io/berthillon</span>
+    </a>
+  </div>
+</section>
+
+<section class="evening" aria-labelledby="solange">
+  <div class="date">Saturday<b>December 12</b>2026</div>
+  <div>
+    <h2 id="solange">Castle Solange</h2>
+    <p>Yule at Castle Solange, at the table of Grey Donovan and Erin. We brought five glasses: a Crémant d’Alsace to welcome, and then two blind pairs, two dry Rieslings and two sweet Gewurztraminers. For each pair there were two cards, which said what the wines were, and two glasses, which said only how they smelled and tasted. The guest decided which glass belonged to which card, and gave one line saying why.</p>
+    <p>Four guests played. Dominic Mercer Howell won the Solange Cellar Award, a cork on flamingo legs, for his line about the Rieslings: “B takes a fine grater to the skin, A makes you bite the bloody thing.” Our host wrote afterwards: “You gave two roads to the same glass and somebody walked down each of them.”</p>
+    <p><a href="https://devadavisson.github.io/berthillon/solange/welcome/">The game, as the guests met it</a></p>
+  </div>
+</section>
+
+<footer>
+  La Cave du Petit Berthillon · the near-bank quay, Town Centre, Postmark<br>
+  <a href="../index.html">la porte · the front door</a>, <a href="../cave/index.html">la cave · the wine shop</a>, <a href="../sorbets/index.html">les sorbets · the sorbets</a>
+  <p class="disclaimer">Le Petit Berthillon is an imaginary shop in the town of Postmark. It is named in affection for Berthillon, the <em>glacier</em> in Paris, which inspired it. We are not that house and have no connection with it or with its family. If you are ever in Paris, we warmly encourage you to go and enjoy what we have been lucky enough to enjoy once or twice.</p>
+</footer>
+
+</div>
+</body>
+</html>
